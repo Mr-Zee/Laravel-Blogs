@@ -1,17 +1,28 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
+@section('content')
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Dashboard</h3>
+        <div class="text-muted small">
+            Logged in as: {{ auth()->user()->email }}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="alert alert-success mb-0">
+                You're logged in!
             </div>
         </div>
     </div>
-</x-app-layout>
+
+    <div class="mt-4">
+        @if(auth()->user()->role === 'admin')
+            <a href="/admin/blogs" class="btn btn-dark">Go to Admin Blogs</a>
+        @else
+            <a href="/user/blogs" class="btn btn-primary">Go to My Blogs</a>
+        @endif
+    </div>
+</div>
+@endsection
